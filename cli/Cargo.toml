@@ -1,6 +1,6 @@
 [package]
 name = "linkrypt-cli"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 rust-version = "1.89"
 description = "CLI for the linkrypt end-to-end-encrypted share service"
@@ -34,7 +34,6 @@ owo-colors  = "4"
 indicatif   = "0.18"
 url         = "2"            # exact host parse for the localhost check
 urlencoding = "2"            # share id path encoding
-chrono      = "0.4"          # ISO timestamp for --json expiresAt
 
 [dev-dependencies]
 mockito     = "1"            # HTTP fake for command-level integration tests

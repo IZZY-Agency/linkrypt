@@ -2,6 +2,17 @@
 
 All notable changes to the linkrypt CLI. Releases are tagged `cli-v<version>`.
 
+## 1.0.2
+
+### Security
+
+- Updated url to 2.5.9 (RUSTSEC-2026-0592) and cookie to 0.18.3
+  (RUSTSEC-2026-0594). Neither affected the CLI: it never calls
+  `Url::origin()`, and cookie is not compiled into the binary.
+- Removed the chrono dependency (RUSTSEC-2026-0543, unmaintained). The
+  `expiresAt` value in `create --json` is formatted by the CLI itself and is
+  unchanged.
+
 ## 1.0.1
 
 ### Security

@@ -6,6 +6,7 @@ pub mod error;
 pub mod input;
 pub mod progress;
 pub mod theme;
+pub mod timefmt;
 
 /// CLI args for the `create` subcommand. Defined here so both the binary
 /// (`main.rs`) and integration tests can reference it via `linkrypt_cli::CreateArgs`.

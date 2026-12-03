@@ -154,7 +154,7 @@ pub fn run(
         }
     }
 
-    // Compute absolute expiresAt for --json (ISO 8601 via chrono).
+    // Compute absolute expiresAt for --json (RFC 3339, UTC).
     let expires_seconds: i64 = match args.expires.as_str() {
         "1h" => 60 * 60,
         "24h" => 60 * 60 * 24,
@@ -166,9 +166,8 @@ pub fn run(
         .duration_since(std::time::UNIX_EPOCH)
         .map_err(|e| CliError::Generic(e.to_string()))?
         .as_secs() as i64;
-    let expires_at_iso = chrono::DateTime::from_timestamp(now + expires_seconds, 0)
-        .ok_or_else(|| CliError::Generic("expiresAt overflow".to_string()))?
-        .to_rfc3339();
+    let expires_at_iso = crate::timefmt::rfc3339_utc(now + expires_seconds)
+        .ok_or_else(|| CliError::Generic("expiresAt overflow".to_string()))?;
 
     // Output.
     if args.plain {
